@@ -4,6 +4,7 @@ import ProductCard from "../components/ProductCard";
 import LoadingSpinner from "../components/LoadingSpinner";
 import CategoryFilter from "../components/CategoryFilter";
 import SearchBar from "../components/SearchBar";
+import EmptyState from "../components/EmptyState";
 
 const Products = () => {
   const { products, loading, error } = useProducts();
@@ -65,21 +66,23 @@ const Products = () => {
       />
 
       {filteredProducts.length === 0 ? (
-        <h2>No Results Found</h2>
+        <EmptyState />
       ) : (
-        <div className="products-grid">
-          {filteredProducts.map(
-            (product) => (
+        <div className="row g-4 px-5">
+          {filteredProducts.map((product) => (
+            <div
+              key={product.id}
+              className="col-12 col-sm-6 col-lg-4 col-xl-3"
+            >
               <ProductCard
-                key={product.id}
                 product={product}
               />
-            )
-          )}
+            </div>
+          ))}
         </div>
       )}
     </div>
-  );
+  )
 };
 
 export default Products;

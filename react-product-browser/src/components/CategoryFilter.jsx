@@ -4,23 +4,30 @@ const CategoryFilter = ({
   onChange,
 }) => {
   return (
-    <select
-      value={selectedCategory}
-      onChange={(e) => onChange(e.target.value)}
-    >
-      <option value="all">
-        All Categories
-      </option>
+    <div className="d-flex flex-wrap gap-2 mb-4  w-100 px-5  mx-auto">
+      <button
+        className={`btn ${selectedCategory === "all"
+          ? "btn-primary"
+          : "btn-outline-primary"
+          }`}
+        onClick={() => onChange("all")}
+      >
+        All
+      </button>
 
       {categories.map((category) => (
-        <option
+        <button
           key={category}
-          value={category}
+          className={`btn ${selectedCategory === category
+            ? "btn-primary"
+            : "btn-outline-primary"
+            }`}
+          onClick={() => onChange(category)}
         >
           {category}
-        </option>
+        </button>
       ))}
-    </select>
+    </div>
   );
 };
 
